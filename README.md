@@ -52,7 +52,7 @@ make doctor
 - the dotnet SDK band pinned in `global.json` (`dotnet --version` must satisfy
   it), or `mcs` + `mono` for the same C# gate
 - [`uv`](https://docs.astral.sh/uv/) for the pinned Python gates:
-  `uv sync --locked --group dev` installs ruff, mypy, pytest, and yamllint at
+  `uv sync --locked --group dev` installs ruff, ty, pytest, and yamllint at
   the exact versions in `pyproject.toml` / `uv.lock`, resolved from
   `pypi.org` (named in `pyproject.toml`) and checked against the per-artifact
   sha256 in `uv.lock`. The gates run the same `--locked` way, so a pin edited
@@ -140,7 +140,7 @@ back to the dotnet SDK pinned by `global.json`) against compiler-only game-API
 stubs (`scripts/testdata/`) and runs target parsing and launch-context
 resolution for real. It skips itself only when neither toolchain is present.
 `test_repro_zip.sh` pins the byte-reproducibility contract of packaging.
-The shellcheck / yamllint / ruff / mypy / pytest gates run last. All five are
+The shellcheck / yamllint / ruff / ty / pytest gates run last. All five are
 mandatory, so a missing toolchain fails the run instead of reporting a green
 that never analyzed anything. With `uv` on PATH the Python gates run the
 versions pinned in `pyproject.toml` and hash-checked in `uv.lock`; without it

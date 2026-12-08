@@ -94,7 +94,7 @@ help:
 	@echo "  clean      remove dist/ and the C# bin/ and obj/ trees"
 	@echo "  dotnet-version  print the dotnet SDK version the build would use"
 	@echo "setup: make doctor (what is missing); uv sync --locked --group dev for the"
-	@echo "        pinned ruff/mypy/pytest/yamllint; dotnet SDK band in global.json"
+	@echo "        pinned ruff/ty/pytest/yamllint; dotnet SDK band in global.json"
 
 # Runs dotnet from ROOT so global.json (the SDK pin) is always the one in this
 # tree, and with the C locale and UTC so no host locale or timezone can reach
@@ -196,17 +196,17 @@ test:
 	  cd "$(ROOT)" && uv run --locked --group dev yamllint . && \
 	  uv run --locked --group dev ruff check scripts && \
 	  uv run --locked --group dev ruff format --check scripts && \
-	  uv run --locked --group dev mypy --strict $(PY_SOURCES); \
-	elif command -v ruff >/dev/null && command -v mypy >/dev/null && \
+	  uv run --locked --group dev ty check $(PY_SOURCES); \
+	elif command -v ruff >/dev/null && command -v ty >/dev/null && \
 	     command -v yamllint >/dev/null; then \
 	  cd "$(ROOT)" && "$(ROOT)/scripts/assert_tool_pin.sh" yamllint yamllint && \
 	  "$(ROOT)/scripts/assert_tool_pin.sh" ruff ruff && \
-	  "$(ROOT)/scripts/assert_tool_pin.sh" mypy mypy && \
+	  "$(ROOT)/scripts/assert_tool_pin.sh" ty ty && \
 	  yamllint . && \
 	  ruff check scripts && ruff format --check scripts && \
-	  mypy --strict $(PY_SOURCES); \
+	  ty check $(PY_SOURCES); \
 	else \
-	  echo "ERROR: neither uv nor ruff+mypy+yamllint available; run 'uv sync --group dev' first" >&2; \
+	  echo "ERROR: neither uv nor ruff+ty+yamllint available; run 'uv sync --group dev' first" >&2; \
 	  exit 1; \
 	fi
 	@cd "$(ROOT)" && $(PYTEST) scripts/test_launch_client_platform.py -q --tb=short
