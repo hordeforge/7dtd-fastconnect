@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Behavioral gate for scripts/assert_tool_pin.sh, which guards the Makefile's
-# non-uv ruff/mypy/pytest paths: without uv those run a binary from PATH, so
+# non-uv ruff/ty/pytest paths: without uv those run a binary from PATH, so
 # the gate accepts only the version pyproject.toml pins. The uv lane is
 # checked here too, for the same pin from the other side: it must install the
 # locked versions from the named index rather than whatever pyproject alone
@@ -45,7 +45,7 @@ chmod +x "$WORK/stub"
 assert "accepts the pinned version" \
     "$GUARD" ruff "$WORK/stub" "ruff $RUFF_PIN"
 assert "accepts a decorated version line" \
-    "$GUARD" ruff "$WORK/stub" "mypy $RUFF_PIN (compiled: yes)"
+    "$GUARD" ruff "$WORK/stub" "ty $RUFF_PIN (compiled: yes)"
 assert "rejects a different version" \
     reject_rc "$GUARD" ruff "$WORK/stub" "ruff 0.0.1"
 assert "rejects a version the pin is a prefix of" \
@@ -101,7 +101,7 @@ assert "no uv invocation installs the gates with --frozen" \
 assert "the Makefile runs pytest with --locked" \
 	grep -q 'PYTEST := uv run --locked --group dev' "$MAKEFILE"
 assert "the Makefile runs the lint and type lane with --locked" \
-	grep -q 'uv run --locked --group dev mypy --strict' "$MAKEFILE"
+	grep -q 'uv run --locked --group dev ty check' "$MAKEFILE"
 assert "the setup instructions install with --locked" \
 	grep -q 'uv sync --locked --group dev' "$ROOT/README.md"
 
