@@ -52,7 +52,7 @@ make doctor
 - the dotnet SDK band pinned in `global.json` (`dotnet --version` must satisfy
   it), or `mcs` + `mono` for the same C# gate
 - [`uv`](https://docs.astral.sh/uv/) for the pinned Python gates:
-  `uv sync --locked --group dev` installs ruff, mypy, pytest, and yamllint at
+  `uv sync --locked --group dev` installs ruff, ty, pytest, and yamllint at
   the exact versions in `pyproject.toml` / `uv.lock`, resolved from
   `pypi.org` (named in `pyproject.toml`) and checked against the per-artifact
   sha256 in `uv.lock`. The gates run the same `--locked` way, so a pin edited
@@ -63,7 +63,7 @@ make doctor
 
 Everything else is a game-side requirement:
 
-- Stock client **EAC off** (`-noeac`; C# mods require it)
+- Stock client V3.4.0 (b10), build `26309840` (client `Assembly-CSharp.dll` sha256 `cb54022ccc862aa673e0ee55dafe67d842b364c8`), **EAC off** (`-noeac`; C# mods require it)
 - `0_TFP_Harmony` present (stock)
 - Game at `~/.local/share/Steam/steamapps/common/7 Days To Die` (override with `GAME=`)
 - dotnet SDK 8 for `make build` / `make package` (band pinned by `global.json`,
@@ -87,8 +87,8 @@ commit, SDK version, epoch, and sha256.
 |---|---|
 | TFP intro splash video | Process arg **`-skipintro`** (must be on argv; splash runs before mods) |
 | News “click to continue” | **`-SkipNewsScreen=true`** + Harmony forces `shownNewsScreenOnce` / blocks `XUiC_NewsScreen.Open` |
-| InControl native input | Process arg **`-disablenativeinput`**. V 3.2.0 turns native input on by default; that plugin crashes Proton before mods load |
-| Proton XInput | `WINEDLLOVERRIDES` disables `xinput1_3.dll`, `xinput1_4.dll`, `xinput9_1_0.dll`. InControl still calls `XInputGetState` after `-disablenativeinput`; Proton's stub crashes a Steam-free Local client |
+| InControl native input | Process arg **`-disablenativeinput`**. V 3.2.0 turned native input on by default; the flag stays because a Steam-free Local client has no other switch, and the V3.4.0 join recorded in `CHANGELOG.md` ran with it |
+| Proton XInput | `WINEDLLOVERRIDES` disables `xinput1_3.dll`, `xinput1_4.dll`, `xinput9_1_0.dll`. On V3.2.0 InControl still called `XInputGetState` after `-disablenativeinput`; Proton's stub crashes a Steam-free Local client. The V3.4.0 join ran with these overrides; the crash path was not re-probed |
 | EULA accept gate | Harmony forces the `HasAcceptedLatestEula` getter true and blocks the `windowEula` window: `EulaLatestVersion` / `EulaVersionAccepted` are written and saved, then the main menu is reopened |
 | Opener movie on world load | `showOpenerMovieOnLoad = false`, `OptionsIntroMovieEnabled = false` |
 | Discord login / SDK | `GamePrefs.DiscordDisabled=true` + Harmony skips `DiscordManager.Init` and Discord first-time menu |
@@ -140,7 +140,7 @@ back to the dotnet SDK pinned by `global.json`) against compiler-only game-API
 stubs (`scripts/testdata/`) and runs target parsing and launch-context
 resolution for real. It skips itself only when neither toolchain is present.
 `test_repro_zip.sh` pins the byte-reproducibility contract of packaging.
-The shellcheck / yamllint / ruff / mypy / pytest gates run last. All five are
+The shellcheck / yamllint / ruff / ty / pytest gates run last. All five are
 mandatory, so a missing toolchain fails the run instead of reporting a green
 that never analyzed anything. With `uv` on PATH the Python gates run the
 versions pinned in `pyproject.toml` and hash-checked in `uv.lock`; without it

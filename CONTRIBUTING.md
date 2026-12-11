@@ -8,7 +8,7 @@ This file is the runnable path: what a change has to pass before it is pushed.
 
 ```bash
 make doctor                     # names every tool this machine is missing
-uv sync --locked --group dev    # the pinned ruff/mypy/pytest/yamllint
+uv sync --locked --group dev    # the pinned ruff/ty/pytest/yamllint
 ```
 
 `make doctor` is the whole toolchain check. Running the tests needs no game
@@ -49,7 +49,7 @@ The conventions when adding to either kind:
 - `make test` is green. CI runs that exact target on every push and PR, so
   anything else you verify locally does not stand in for it.
 - The shell sources pass `shellcheck -S warning`, the Python passes
-  `ruff check`, `ruff format --check`, and `mypy --strict`; all four run as
+  `ruff check`, `ruff format --check`, and `ty check`; all four run as
   part of `make test`, with the versions pinned above.
 - If your change moves a version, it moves it in every declaration at once:
   `ModInfo.xml`, `Source/ConnectMod/ModApi.cs`, and `pyproject.toml`.

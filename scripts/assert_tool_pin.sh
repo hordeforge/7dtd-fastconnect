@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refuse a fallback gate run whose tool is not the one the project pins.
 #
-# The Makefile runs ruff/mypy/pytest through `uv run --locked`, which installs
+# The Makefile runs ruff/ty/pytest through `uv run --locked`, which installs
 # the exact versions from pyproject.toml's [dependency-groups] dev table and
 # verifies them against the sha256 hashes in uv.lock. When uv is missing the
 # Makefile falls back to whatever is on PATH; that binary is unpinned and its
@@ -58,7 +58,7 @@ if ! first_line="$("$@" --version 2>/dev/null | head -1)"; then
 	exit 1
 fi
 
-# "mypy 2.3.1 (compiled: yes)" -> 2.3.1; "ruff 0.16.6" -> 0.16.6.
+# "ty 2.3.1 (compiled: yes)" -> 2.3.1; "ruff 0.16.6" -> 0.16.6.
 have="$(printf '%s\n' "$first_line" | grep -oE '[0-9]+(\.[0-9]+)*' | head -1)"
 if [[ "$have" != "$pin" ]]; then
 	echo "ERROR: '$*' reports $have, $package is pinned to $pin in $MANIFEST;" \
