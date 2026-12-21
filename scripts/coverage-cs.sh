@@ -54,7 +54,7 @@ cov() {
 	fi
 }
 if ! command -v dotnet-coverage >/dev/null 2>&1 &&
-	! dotnet tool list 2>/dev/null | grep -q '^dotnet-coverage'; then
+	! grep -q '^dotnet-coverage' <<<"$(dotnet tool list 2>/dev/null)"; then
 	echo "SKIP: dotnet-coverage not restored (dotnet tool restore, version pinned in .config/dotnet-tools.json)" >&2
 	exit 0
 fi

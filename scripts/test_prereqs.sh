@@ -20,7 +20,7 @@ TOOLS=(bash shellcheck zip unzip jq sha256sum git dotnet mcs mono uv)
 # Symlink the found tools into the stub PATH, skipping every name in "$@".
 link_all_but() {
 	local tool target withheld
-	rm -f "$STUB"/* 2>/dev/null || true
+	rm -f "${STUB:?}"/* 2>/dev/null || true
 	for tool in "${TOOLS[@]}"; do
 		for withheld in "$@"; do
 			[ "$tool" = "$withheld" ] && continue 2

@@ -11,6 +11,30 @@ in the affected sections instead of being papered over.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-21
+
+Requires 7 Days to Die V3.5.0 (b16); V3.4.0 (b10) is the prior pin. The
+Steam client on this host is still V3.4.0 (b10) and was not re-extracted for
+V3.5.0, so no live client join was run against a b16 server.
+
+### Changed
+
+- Retargeted to V3.5.0 (b16). The advertised server-version fallback
+  (`ConnectTarget.PlaceholderServerVersion`, mirrored as
+  `[tool.fastconnect] game-version`) is now `V.3.50.16`, the four-field
+  SerializableString V3.5.0 builds from `VersionInformation(1, 3, 50, 16)`.
+- The AliveFlags trace was re-read against the b16 assembly with Mono.Cecil:
+  `NetPackageEntityAliveFlags.ProcessPackage` is still IL=99 testing bit 8 on
+  the UInt16 `flags` field, and the package still derives from
+  `NetPackageEntityTargeted` (`Int32 entityId`), so the patch is unchanged.
+- The client requirement keeps the last known V3.4.0 (b10) client pin (build
+  `26309840`, client `Assembly-CSharp.dll` sha256
+  `cb54022ccc862aa673e0ee55dafe67d842b364c8`) and now says plainly that the
+  client was not re-extracted rather than claiming a V3.5.0 client build. The
+  mod built against the V3.5.0 (b16) dedicated `Assembly-CSharp.dll`; a live
+  join was skipped because the b10 client is rejected by the b16 version
+  authorizer.
+
 ## [0.15.0] - 2026-11-05
 
 Requires 7 Days to Die V3.4.0 (b10); V3.3.0 (b18) is the prior pin.
@@ -952,7 +976,8 @@ jumped straight from 0.9.5 to 0.10.2: releases 0.10.0 and 0.10.1 do not exist.
   `7DTD_CONNECT_DEBUG=1`.
 - Proton prefix derived from `GAME`, overridable Steam paths and Mods dir.
 
-[Unreleased]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/hordeforge/7dtd-fastconnect/compare/v0.12.0...v0.13.0

@@ -32,7 +32,7 @@ no_unquoted_prune() {
 # old pipeline swallowed the find error, so the prune reported success while
 # removing nothing.
 no_gnu_only_prune() {
-	! grep -vE '^[[:space:]]*#' "$src" | grep -qE 'find .*-printf|head -n -[0-9]'
+	! grep -qE 'find .*-printf|head -n -[0-9]' <<<"$(grep -vE '^[[:space:]]*#' "$src")"
 }
 
 # Runs the real prune function against a scratch tree, extracted from the

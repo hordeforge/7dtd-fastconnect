@@ -620,7 +620,7 @@ def test_eac_off_and_render_flags_reach_game(tmp_path: Path) -> None:
 
 def test_proton_disables_xinput_dlls(tmp_path: Path) -> None:
     """On V3.2.0 InControl still called XInputGetState after -disablenativeinput
-    (not re-probed on the V3.4.0 client); Proton's xinput1_3 crashes a
+    (not re-probed on the V3.4.0 (b10) client); Proton's xinput1_3 crashes a
     Steam-free Local client unless those DLLs are disabled. Keep a
     caller-supplied WINEDLLOVERRIDES prefix."""
     _setup(tmp_path)

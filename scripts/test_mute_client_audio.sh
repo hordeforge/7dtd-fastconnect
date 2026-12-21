@@ -15,7 +15,9 @@ assert "launch defaults mute on" grep -q 'MUTE_CLIENT="\$(env_bool' "$ROOT/scrip
 # starts it. A function, not a pipeline: a bare `assert ... | tail` would make
 # the pipe the assert's own pipeline and trip set -e on the assert output.
 mute_default_is_one() {
-	grep -A3 'MUTE_CLIENT="\$(env_bool' "$ROOT/scripts/launch_client.sh" | tail -1 | grep -qx '  1)"'
+	local line
+	line="$(grep -A3 'MUTE_CLIENT="\$(env_bool' "$ROOT/scripts/launch_client.sh" | tail -1)"
+	grep -qx '  1)"' <<<"$line"
 }
 assert "launch passes 1 as the mute default" mute_default_is_one
 assert "README documents the CLIENT_MUTE=0 opt-out command" \

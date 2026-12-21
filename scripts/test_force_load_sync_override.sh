@@ -13,8 +13,8 @@ force_sync_order() {
     sig="$(grep -n 'internal static void ApplyForceLoadSync' "$source" | cut -d: -f1)"
     [[ -n "$sig" ]] || return 1
     rest="$(tail -n +"$sig" "$source")"
-    check_off="$(printf '%s\n' "$rest" | grep -nm1 -F 'ForceLoadSyncEnabled()' | cut -d: -f1)"
-    field_off="$(printf '%s\n' "$rest" | grep -nm1 -F 'ForceLoadSyncField()' | cut -d: -f1)"
+    check_off="$(grep -nm1 -F 'ForceLoadSyncEnabled()' <<<"$rest" | cut -d: -f1)"
+    field_off="$(grep -nm1 -F 'ForceLoadSyncField()' <<<"$rest" | cut -d: -f1)"
     [[ -n "$check_off" && -n "$field_off" ]] || return 1
     (( check_off < field_off ))
 }
