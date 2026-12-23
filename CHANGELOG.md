@@ -11,6 +11,10 @@ in the affected sections instead of being papered over.
 
 ## [Unreleased]
 
+### Changed
+
+- `required-version` in `pyproject.toml` requires uv 0.14.0 or newer (was 0.9.0).
+
 ## [0.16.0] - 2026-12-21
 
 Requires 7 Days to Die V3.5.0 (b16); V3.4.0 (b10) is the prior pin. The

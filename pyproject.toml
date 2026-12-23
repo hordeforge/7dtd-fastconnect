@@ -19,7 +19,7 @@ dependencies = []
 # re-lock to do anything with it, and the rewritten file is one the CI uv then
 # re-resolves, without the per-artifact hashes the install is verified
 # against. Refuse the command and name the upgrade instead.
-required-version = ">=0.9.0"
+required-version = ">=0.14.0"
 [[tool.uv.index]]
 name = "pypi"
 url = "https://pypi.org/simple"
