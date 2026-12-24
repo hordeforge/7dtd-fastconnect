@@ -52,3 +52,6 @@ testpaths = ["scripts"]
 # tmpfs here, so those fixtures would be charged to RAM. Keep them in the
 # repo's gitignored scratch dir like every other temporary in this project.
 addopts = "--basetemp=.scratch/pytest"
+
+[tool.ty.src]
+include = ["scripts"]

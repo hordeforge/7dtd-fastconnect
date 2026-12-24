@@ -14,6 +14,7 @@ in the affected sections instead of being papered over.
 ### Changed
 
 - `required-version` in `pyproject.toml` requires uv 0.14.0 or newer (was 0.9.0).
+- `make test` type checks with `uv check`, which runs the pinned ty.
 
 ## [0.16.0] - 2026-12-21
 

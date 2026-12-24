@@ -49,7 +49,7 @@ The conventions when adding to either kind:
 - `make test` is green. CI runs that exact target on every push and PR, so
   anything else you verify locally does not stand in for it.
 - The shell sources pass `shellcheck -S warning`, the Python passes
-  `ruff check`, `ruff format --check`, and `ty check`; all four run as
+  `ruff check`, `ruff format --check`, and `uv check` (which runs `ty`); all four run as
   part of `make test`, with the versions pinned above.
 - If your change moves a version, it moves it in every declaration at once:
   `ModInfo.xml`, `Source/ConnectMod/ModApi.cs`, and `pyproject.toml`.
