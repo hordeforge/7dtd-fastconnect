@@ -101,7 +101,7 @@ assert "no uv invocation installs the gates with --frozen" \
 assert "the Makefile runs pytest with --locked" \
 	grep -q 'PYTEST := uv run --locked --group dev' "$MAKEFILE"
 assert "the Makefile runs the lint and type lane with --locked" \
-	grep -q 'uv run --locked --group dev ty check' "$MAKEFILE"
+	grep -q 'uv check --locked .*--group dev' "$MAKEFILE"
 assert "the setup instructions install with --locked" \
 	grep -q 'uv sync --locked --group dev' "$ROOT/README.md"
 

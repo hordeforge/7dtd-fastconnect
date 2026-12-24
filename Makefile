@@ -12,10 +12,6 @@ DIST := $(ROOT)/dist/$(MOD_NAME)
 MODS_DIR ?= $(GAME)/Mods
 INSTALL_DIR := $(MODS_DIR)/$(MOD_NAME)
 
-# Every Python file in the repo, so a new one is type-checked the day it lands
-# instead of the day someone remembers to add it here.
-PY_SOURCES := $(wildcard scripts/*.py)
-
 # Only honor candidate roots that actually contain a dotnet SDK (an sdk/
 # subdir): pointing DOTNET_ROOT/PATH at a runtime-only install breaks SDK
 # resolution instead of falling through to the system dotnet. The required
@@ -196,7 +192,7 @@ test:
 	  cd "$(ROOT)" && uv run --locked --group dev yamllint . && \
 	  uv run --locked --group dev ruff check scripts && \
 	  uv run --locked --group dev ruff format --check scripts && \
-	  uv run --locked --group dev ty check $(PY_SOURCES); \
+	  uv check --locked --preview-features check-command --group dev; \
 	elif command -v ruff >/dev/null && command -v ty >/dev/null && \
 	     command -v yamllint >/dev/null; then \
 	  cd "$(ROOT)" && "$(ROOT)/scripts/assert_tool_pin.sh" yamllint yamllint && \
@@ -204,7 +200,7 @@ test:
 	  "$(ROOT)/scripts/assert_tool_pin.sh" ty ty && \
 	  yamllint . && \
 	  ruff check scripts && ruff format --check scripts && \
-	  ty check $(PY_SOURCES); \
+	  ty check; \
 	else \
 	  echo "ERROR: neither uv nor ruff+ty+yamllint available; run 'uv sync --group dev' first" >&2; \
 	  exit 1; \
